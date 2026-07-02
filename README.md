@@ -58,23 +58,3 @@ CasePrep Pro is built using a clean, native JavaScript and Node.js setup to mini
    copy .env.example .env
    ```
    Modify the variables inside `.env` if necessary (e.g., set your Gemini API key under `GEMINI_API_KEY`).
-
-3. Seed the database with default frameworks, questions, and admin user credentials:
-   ```bash
-   npm run seed
-   ```
-
-4. Start the local server:
-   ```bash
-   npm run dev
-   ```
-
-5. Access the application in your browser:
-   ```
-   http://localhost:3000
-   ```
-
-### Default Credentials
-To log in and test CMS features, use the default admin user:
-- Email: admin@caseprep.com
-- Password: changeme123
