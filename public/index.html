@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium PM & Consultant Case Interview Prep Platform — Master frameworks, practice with timed mock interviews, and get AI-powered feedback.">
+    <title>CasePrep Pro — PM & Consultant Interview Mastery</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/auth.css">
+    <link rel="stylesheet" href="/css/study.css">
+    <link rel="stylesheet" href="/css/interview.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+    <!-- ============================================ -->
+    <!--  LOADING SCREEN                              -->
+    <!-- ============================================ -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <span class="loading-icon">🎯</span>
+                <h1>CasePrep Pro</h1>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-bar-fill"></div>
+            </div>
+            <p class="loading-text">Preparing your interview toolkit...</p>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--  AUTH SCREENS                                -->
+    <!-- ============================================ -->
+    <div id="auth-view" class="view auth-view" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-hero">
+                <div class="auth-hero-content">
+                    <span class="auth-logo-icon">🎯</span>
+                    <h1>CasePrep Pro</h1>
+                    <p>Master PM & Consulting interviews with structured frameworks, real case studies, and AI-powered feedback.</p>
+                    <div class="auth-features">
+                        <div class="auth-feature">
+                            <span>📚</span>
+                            <span>50+ Case Studies</span>
+                        </div>
+                        <div class="auth-feature">
+                            <span>🧠</span>
+                            <span>17+ Frameworks</span>
+                        </div>
+                        <div class="auth-feature">
+                            <span>🤖</span>
+                            <span>AI Feedback</span>
+                        </div>
+                        <div class="auth-feature">
+                            <span>⏱️</span>
+                            <span>Mock Interviews</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-form-section">
+                <!-- Login Form -->
+                <div id="login-form" class="auth-form-wrapper">
+                    <h2>Welcome back</h2>
+                    <p class="auth-subtitle">Log in to continue your prep</p>
+                    <form id="login-form-el" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                        <div id="login-error" class="form-error" style="display: none;"></div>
+                        <button type="submit" class="btn btn-primary btn-full" id="login-btn">
+                            <span class="btn-text">Log In</span>
+                            <span class="btn-loader" style="display: none;"></span>
+                        </button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-register">Create one</a></p>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-form" class="auth-form-wrapper" style="display: none;">
+                    <h2>Create your account</h2>
+                    <p class="auth-subtitle">Start your interview prep journey</p>
+                    <form id="register-form-el" class="auth-form">
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" placeholder="Min 8 characters" required minlength="8">
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Confirm Password</label>
+                            <input type="password" id="register-confirm" placeholder="••••••••" required minlength="8">
+                        </div>
+                        <div id="register-error" class="form-error" style="display: none;"></div>
+                        <button type="submit" class="btn btn-primary btn-full" id="register-btn">
+                            <span class="btn-text">Create Account</span>
+                            <span class="btn-loader" style="display: none;"></span>
+                        </button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-login">Log in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--  MAIN APP (post-auth)                        -->
+    <!-- ============================================ -->
+    <div id="app-view" class="view" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-logo">🎯</span>
+                <h2 class="sidebar-title">CasePrep Pro</h2>
+            </div>
+
+            <div class="sidebar-nav">
+                <div class="nav-section">
+                    <span class="nav-section-label">PREPARE</span>
+                    <a href="#" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Dashboard</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="study-frameworks" id="nav-frameworks">
+                        <span class="nav-icon">🧠</span>
+                        <span class="nav-label">Frameworks</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="study-questions" id="nav-questions">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-label">Question Bank</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="study-tips" id="nav-tips">
+                        <span class="nav-icon">💡</span>
+                        <span class="nav-label">Tips & Methods</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="learning-roadmap" id="nav-roadmap">
+                        <span class="nav-icon">🗺️</span>
+                        <span class="nav-label">Prep Roadmap</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="case-canvas" id="nav-canvas">
+                        <span class="nav-icon">🎨</span>
+                        <span class="nav-label">Case Canvas</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-section-label">PRACTICE</span>
+                    <a href="#" class="nav-item" data-view="interview-setup" id="nav-interview">
+                        <span class="nav-icon">🎤</span>
+                        <span class="nav-label">Mock Interview</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="session-history" id="nav-history">
+                        <span class="nav-icon">📈</span>
+                        <span class="nav-label">History & Stats</span>
+                    </a>
+                </div>
+
+                <!-- Admin section - visible only for admins -->
+                <div class="nav-section" id="admin-nav-section" style="display: none;">
+                    <span class="nav-section-label">ADMIN</span>
+                    <a href="#" class="nav-item" data-view="admin-questions" id="nav-admin-questions">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-label">Manage Questions</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="admin-frameworks" id="nav-admin-frameworks">
+                        <span class="nav-icon">🔧</span>
+                        <span class="nav-label">Manage Frameworks</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="admin-users" id="nav-admin-users">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-label">Manage Users</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info" id="user-info">
+                    <div class="user-avatar" id="user-avatar">JD</div>
+                    <div class="user-details">
+                        <span class="user-name" id="user-name">John Doe</span>
+                        <span class="user-role" id="user-role">Member</span>
+                    </div>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="logout-btn" title="Logout">
+                    <span>🚪</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav id="mobile-nav" class="mobile-nav">
+            <a href="#" class="mobile-nav-item active" data-view="dashboard">
+                <span class="mobile-nav-icon">📊</span>
+                <span class="mobile-nav-label">Home</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="study-frameworks">
+                <span class="mobile-nav-icon">🧠</span>
+                <span class="mobile-nav-label">Study</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="interview-setup">
+                <span class="mobile-nav-icon">🎤</span>
+                <span class="mobile-nav-label">Practice</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="session-history">
+                <span class="mobile-nav-icon">📈</span>
+                <span class="mobile-nav-label">Stats</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-view="profile">
+                <span class="mobile-nav-icon">👤</span>
+                <span class="mobile-nav-label">Profile</span>
+            </a>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            <!-- ========== DASHBOARD ========== -->
+            <section id="view-dashboard" class="content-view active">
+                <div class="content-header">
+                    <div>
+                        <h1 id="dashboard-greeting">Good evening, John 👋</h1>
+                        <p class="content-subtitle">Here's your interview prep overview</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-stats" id="dashboard-stats">
+                    <div class="stat-card stat-card-primary">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-sessions">0</span>
+                            <span class="stat-label">Sessions Completed</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-success">
+                        <div class="stat-icon">📝</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-questions-practiced">0</span>
+                            <span class="stat-label">Questions Practiced</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-warning">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-avg-score">—</span>
+                            <span class="stat-label">Avg Score</span>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-info">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-streak">0</span>
+                            <span class="stat-label">Day Streak</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>🚀 Quick Start</h3>
+                        <div class="quick-actions">
+                            <button class="quick-action-btn" data-action="start-interview">
+                                <span class="qa-icon">🎤</span>
+                                <span class="qa-text">Start Mock Interview</span>
+                                <span class="qa-arrow">→</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="random-question">
+                                <span class="qa-icon">🎲</span>
+                                <span class="qa-text">Random Question</span>
+                                <span class="qa-arrow">→</span>
+                            </button>
+                            <button class="quick-action-btn" data-action="browse-frameworks">
+                                <span class="qa-icon">🧠</span>
+                                <span class="qa-text">Study Frameworks</span>
+                                <span class="qa-arrow">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>📈 Recent Performance</h3>
+                        <div id="recent-performance" class="performance-chart-placeholder">
+                            <p class="empty-state">Complete your first mock interview to see performance trends!</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card dashboard-card-wide">
+                        <h3>📋 Recent Sessions</h3>
+                        <div id="recent-sessions" class="recent-sessions-list">
+                            <p class="empty-state">No sessions yet. Start a mock interview to begin tracking your progress!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== FRAMEWORKS (Study Mode) ========== -->
+            <section id="view-study-frameworks" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>🧠 Frameworks Library</h1>
+                        <p class="content-subtitle">Master the essential frameworks for PM & consulting interviews</p>
+                    </div>
+                    <div class="content-filters">
+                        <div class="filter-group">
+                            <label>Domain</label>
+                            <select id="framework-domain-filter" class="select-input">
+                                <option value="all">All Domains</option>
+                                <option value="strategy">Strategy</option>
+                                <option value="product">Product</option>
+                                <option value="estimation">Estimation</option>
+                                <option value="profitability">Profitability</option>
+                                <option value="growth">Growth</option>
+                                <option value="prioritization">Prioritization</option>
+                                <option value="design">Design</option>
+                                <option value="universal">Universal</option>
+                            </select>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" id="framework-search" class="search-input" placeholder="Search frameworks...">
+                        </div>
+                    </div>
+                </div>
+                <div id="frameworks-grid" class="frameworks-grid">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Framework Detail Modal -->
+            <div id="framework-modal" class="modal" style="display: none;">
+                <div class="modal-overlay"></div>
+                <div class="modal-content modal-lg">
+                    <button class="modal-close" id="framework-modal-close">&times;</button>
+                    <div id="framework-modal-body">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== QUESTION BANK (Study Mode) ========== -->
+            <section id="view-study-questions" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>📝 Question Bank</h1>
+                        <p class="content-subtitle">Browse and study curated interview questions with model answers</p>
+                    </div>
+                    <div class="content-filters">
+                        <div class="filter-group">
+                            <label>Type</label>
+                            <select id="question-type-filter" class="select-input">
+                                <option value="all">All Types</option>
+                                <option value="pm">PM Interview</option>
+                                <option value="consulting">Consulting Case</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <select id="question-category-filter" class="select-input">
+                                <option value="all">All Categories</option>
+                                <option value="product-design">Product Design</option>
+                                <option value="estimation">Estimation / Market Sizing</option>
+                                <option value="strategy">Strategy</option>
+                                <option value="metrics">Metrics & Analytics</option>
+                                <option value="behavioral">Behavioral</option>
+                                <option value="profitability">Profitability</option>
+                                <option value="market-entry">Market Entry</option>
+                                <option value="pricing">Pricing</option>
+                                <option value="growth">Growth & Retention</option>
+                                <option value="execution">Execution</option>
+                                <option value="mergers">Mergers & Acquisitions</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Difficulty</label>
+                            <select id="question-difficulty-filter" class="select-input">
+                                <option value="all">All Levels</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" id="question-search" class="search-input" placeholder="Search questions...">
+                        </div>
+                    </div>
+                </div>
+                <div id="questions-list" class="questions-list">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- Question Detail Modal -->
+            <div id="question-modal" class="modal" style="display: none;">
+                <div class="modal-overlay"></div>
+                <div class="modal-content modal-xl">
+                    <button class="modal-close" id="question-modal-close">&times;</button>
+                    <div id="question-modal-body">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== TIPS & METHODS (Study Mode) ========== -->
+            <section id="view-study-tips" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>💡 Tips & Methods</h1>
+                        <p class="content-subtitle">Proven strategies and methodologies for acing your interviews</p>
+                    </div>
+                </div>
+                <div id="tips-content" class="tips-content">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- ========== LEARNING ROADMAP (Study Mode) ========== -->
+            <section id="view-learning-roadmap" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>🗺️ Prep Roadmap</h1>
+                        <p class="content-subtitle">A step-by-step ordered learning curriculum for PM and Consulting</p>
+                    </div>
+                </div>
+                <div id="roadmap-content" class="tips-content">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- ========== CASE CANVAS (Interactive Builder) ========== -->
+            <section id="view-case-canvas" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>🎨 Case Canvas</h1>
+                        <p class="content-subtitle">Visually map MECE structures, issue trees, and business drivers</p>
+                    </div>
+                    <div style="display:flex; gap:var(--space-2); align-items:center;">
+                        <button class="btn btn-secondary btn-sm" id="canvas-add-node-btn">➕ Add Node</button>
+                        <button class="btn btn-secondary btn-sm" id="canvas-clear-btn" style="color:var(--error);">🗑️ Clear</button>
+                        <button class="btn btn-primary btn-sm" id="canvas-export-btn">💾 Export PNG</button>
+                    </div>
+                </div>
+
+                <div class="canvas-viewport" id="canvas-viewport" style="position:relative; width:100%; height:70vh; overflow:auto; background:#070919; border:var(--glass-border); border-radius:var(--radius-lg); box-shadow:var(--shadow-lg); cursor:grab;">
+                    <!-- Infinite board container -->
+                    <div class="canvas-board" id="canvas-board" style="position:relative; width:3000px; height:3000px; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 0); background-size: 24px 24px;">
+                        
+                        <!-- SVG connections layer -->
+                        <svg id="canvas-svg" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1;">
+                            <!-- SVG filter for liquid metal glow -->
+                            <defs>
+                                <filter id="liquid-glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="3" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                        </svg>
+
+                        <!-- Nodes Container -->
+                        <div id="canvas-nodes" style="position:absolute; inset:0; z-index:2; pointer-events:none;"></div>
+                    </div>
+                </div>
+                <div style="margin-top:var(--space-3); font-size:0.8rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+                    <span>💡 Tip: Click and drag nodes to structure. Click "Link" on node A then click "Link" on node B to connect them.</span>
+                    <span>Scroll to pan the board</span>
+                </div>
+            </section>
+
+            <!-- ========== INTERVIEW SETUP ========== -->
+            <section id="view-interview-setup" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>🎤 Mock Interview</h1>
+                        <p class="content-subtitle">Configure and start a timed practice session</p>
+                    </div>
+                </div>
+                <div class="interview-setup-container">
+                    <div class="setup-card">
+                        <h3>Interview Type</h3>
+                        <div class="setup-options" id="interview-type-options">
+                            <button class="setup-option active" data-value="mixed">
+                                <span class="setup-option-icon">🔀</span>
+                                <span class="setup-option-label">Mixed</span>
+                                <span class="setup-option-desc">PM + Consulting</span>
+                            </button>
+                            <button class="setup-option" data-value="pm">
+                                <span class="setup-option-icon">📱</span>
+                                <span class="setup-option-label">PM Interview</span>
+                                <span class="setup-option-desc">Product Management</span>
+                            </button>
+                            <button class="setup-option" data-value="consulting">
+                                <span class="setup-option-icon">💼</span>
+                                <span class="setup-option-label">Consulting Case</span>
+                                <span class="setup-option-desc">Strategy & Operations</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <h3>Difficulty</h3>
+                        <div class="setup-options" id="interview-difficulty-options">
+                            <button class="setup-option" data-value="easy">
+                                <span class="setup-option-icon">🟢</span>
+                                <span class="setup-option-label">Easy</span>
+                            </button>
+                            <button class="setup-option active" data-value="medium">
+                                <span class="setup-option-icon">🟡</span>
+                                <span class="setup-option-label">Medium</span>
+                            </button>
+                            <button class="setup-option" data-value="hard">
+                                <span class="setup-option-icon">🔴</span>
+                                <span class="setup-option-label">Hard</span>
+                            </button>
+                            <button class="setup-option" data-value="all">
+                                <span class="setup-option-icon">🎯</span>
+                                <span class="setup-option-label">All Levels</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <h3>Number of Questions</h3>
+                        <div class="setup-options" id="interview-count-options">
+                            <button class="setup-option" data-value="3">
+                                <span class="setup-option-label">3</span>
+                                <span class="setup-option-desc">Quick Round</span>
+                            </button>
+                            <button class="setup-option active" data-value="5">
+                                <span class="setup-option-label">5</span>
+                                <span class="setup-option-desc">Standard</span>
+                            </button>
+                            <button class="setup-option" data-value="10">
+                                <span class="setup-option-label">10</span>
+                                <span class="setup-option-desc">Full Session</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setup-card">
+                        <h3>Time per Question</h3>
+                        <div class="setup-options" id="interview-time-options">
+                            <button class="setup-option" data-value="180">
+                                <span class="setup-option-label">3 min</span>
+                                <span class="setup-option-desc">Speed Round</span>
+                            </button>
+                            <button class="setup-option active" data-value="300">
+                                <span class="setup-option-label">5 min</span>
+                                <span class="setup-option-desc">Standard</span>
+                            </button>
+                            <button class="setup-option" data-value="600">
+                                <span class="setup-option-label">10 min</span>
+                                <span class="setup-option-desc">Deep Dive</span>
+                            </button>
+                            <button class="setup-option" data-value="900">
+                                <span class="setup-option-label">15 min</span>
+                                <span class="setup-option-desc">Full Case</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setup-card" style="margin-top: var(--space-4);">
+                        <h3>Speech Recognition Mode</h3>
+                        <div style="display:flex; align-items:center; gap:var(--space-3); padding:var(--space-3) 0;">
+                            <label class="switch" style="position:relative; display:inline-block; width:48px; height:24px;">
+                                <input type="checkbox" id="interview-voice-toggle" style="opacity:0; width:0; height:0;">
+                                <span class="slider" style="position:absolute; cursor:pointer; inset:0; background-color:rgba(255,255,255,0.1); transition:.4s; border-radius:34px; border:var(--glass-border);"></span>
+                            </label>
+                            <span style="font-size:0.9rem; font-weight:500;">Enable Speech-to-Text Voice Mode</span>
+                        </div>
+                        <p class="text-secondary" style="font-size:0.75rem;">Allows you to speak your answers aloud. The platform will transcribe your speech and evaluate filler words.</p>
+                    </div>
+
+                    <button class="btn btn-primary btn-lg btn-full" id="start-interview-btn">
+                        🚀 Start Mock Interview
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========== INTERVIEW SESSION (Active) ========== -->
+            <section id="view-interview-active" class="content-view">
+                <div class="interview-session">
+                    <!-- Progress Bar -->
+                    <div class="interview-progress">
+                        <div class="interview-progress-bar">
+                            <div class="interview-progress-fill" id="interview-progress-fill"></div>
+                        </div>
+                        <span class="interview-progress-text" id="interview-progress-text">Question 1 of 5</span>
+                    </div>
+
+                    <!-- Timer -->
+                    <div class="interview-timer-container">
+                        <div class="timer-ring" id="timer-ring">
+                            <svg class="timer-svg" viewBox="0 0 120 120">
+                                <circle class="timer-bg" cx="60" cy="60" r="54"></circle>
+                                <circle class="timer-fill" cx="60" cy="60" r="54" id="timer-circle"></circle>
+                            </svg>
+                            <div class="timer-text" id="timer-text">5:00</div>
+                        </div>
+                        <div class="timer-controls">
+                            <button class="btn btn-ghost btn-sm" id="timer-pause-btn">⏸️ Pause</button>
+                            <button class="btn btn-ghost btn-sm" id="timer-skip-btn">⏭️ Skip</button>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="interview-question-card" id="interview-question-card">
+                        <div class="question-meta">
+                            <span class="badge badge-category" id="iq-category">Product Design</span>
+                            <span class="badge badge-difficulty" id="iq-difficulty">Medium</span>
+                            <span class="badge badge-type" id="iq-type">PM</span>
+                        </div>
+                        <h2 class="question-title" id="iq-title">Loading question...</h2>
+                        <p class="question-prompt" id="iq-prompt"></p>
+                    </div>
+
+                    <!-- Answer Area -->
+                    <div class="interview-answer-area">
+                        <label for="user-answer-text">Your Answer</label>
+                        <textarea id="user-answer-text" class="answer-textarea" placeholder="Type your answer here... Structure your response using a framework, state your assumptions, and be specific with your reasoning."></textarea>
+                        <div class="answer-actions" style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:var(--space-4);">
+                            <div id="voice-input-controls" style="display:none; align-items:center; gap:var(--space-3);">
+                                <button class="btn btn-secondary" id="voice-record-btn" style="border-radius:50%; width:44px; height:44px; padding:0; display:flex; align-items:center; justify-content:center;" title="Start/Stop recording">🎤</button>
+                                <span id="voice-status-text" class="text-secondary" style="font-size:0.85rem;">Voice mode ready. Click mic to speak.</span>
+                                <div id="voice-pulse-ring" style="display:none; width:12px; height:12px; border-radius:50%; background:var(--error); animation: pulse-red 1.2s infinite;"></div>
+                            </div>
+                            <button class="btn btn-primary btn-lg" id="submit-answer-btn">Submit Answer →</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== INTERVIEW EVALUATION ========== -->
+            <section id="view-interview-eval" class="content-view">
+                <div class="eval-container">
+                    <h2>📝 Evaluate Your Answer</h2>
+                    <p class="eval-subtitle">Rate your performance honestly — this helps track your improvement over time.</p>
+
+                    <div class="eval-scores">
+                        <div class="eval-score-item">
+                            <label>Structure & Framework Usage</label>
+                            <div class="star-rating" data-field="structure">
+                                <button class="star" data-value="1">★</button>
+                                <button class="star" data-value="2">★</button>
+                                <button class="star" data-value="3">★</button>
+                                <button class="star" data-value="4">★</button>
+                                <button class="star" data-value="5">★</button>
+                            </div>
+                            <span class="score-label" id="score-structure-label">Not rated</span>
+                        </div>
+                        <div class="eval-score-item">
+                            <label>Analytical Rigor</label>
+                            <div class="star-rating" data-field="analysis">
+                                <button class="star" data-value="1">★</button>
+                                <button class="star" data-value="2">★</button>
+                                <button class="star" data-value="3">★</button>
+                                <button class="star" data-value="4">★</button>
+                                <button class="star" data-value="5">★</button>
+                            </div>
+                            <span class="score-label" id="score-analysis-label">Not rated</span>
+                        </div>
+                        <div class="eval-score-item">
+                            <label>Communication Clarity</label>
+                            <div class="star-rating" data-field="communication">
+                                <button class="star" data-value="1">★</button>
+                                <button class="star" data-value="2">★</button>
+                                <button class="star" data-value="3">★</button>
+                                <button class="star" data-value="4">★</button>
+                                <button class="star" data-value="5">★</button>
+                            </div>
+                            <span class="score-label" id="score-communication-label">Not rated</span>
+                        </div>
+                        <div class="eval-score-item">
+                            <label>Creativity & Insight</label>
+                            <div class="star-rating" data-field="creativity">
+                                <button class="star" data-value="1">★</button>
+                                <button class="star" data-value="2">★</button>
+                                <button class="star" data-value="3">★</button>
+                                <button class="star" data-value="4">★</button>
+                                <button class="star" data-value="5">★</button>
+                            </div>
+                            <span class="score-label" id="score-creativity-label">Not rated</span>
+                        </div>
+                    <!-- Speech Analytics Panel (shown only when speech mode was active) -->
+                    <div id="speech-analytics-card" class="card" style="display: none; margin-bottom: var(--space-6); background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.2);">
+                        <h4 style="color: var(--warning); margin-bottom: var(--space-2); display: flex; align-items: center; gap: 8px;">
+                            <span>🎙️</span> Speech & Filler Word Analytics
+                        </h4>
+                        <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: var(--space-3);" id="speech-analytics-summary">
+                            You spoke X words. We detected Y filler words (Z% of your speech).
+                        </p>
+                        <div id="filler-words-breakdown" style="display: flex; gap: var(--space-2); flex-wrap: wrap;">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="eval-actions">
+                        <button class="btn btn-secondary" id="request-ai-feedback-btn">
+                            🤖 Get AI Feedback
+                        </button>
+                        <button class="btn btn-primary" id="submit-eval-btn">
+                            Submit & Continue →
+                        </button>
+                    </div>
+
+                    <!-- AI Feedback Card (hidden until requested) -->
+                    <div id="ai-feedback-card" class="ai-feedback-card" style="display: none;">
+                        <div class="ai-feedback-header">
+                            <span>🤖 AI Interview Coach Feedback</span>
+                            <div class="ai-score-badge" id="ai-overall-score">—</div>
+                        </div>
+                        <div class="ai-feedback-loading" id="ai-feedback-loading" style="display: none;">
+                            <div class="ai-loading-spinner"></div>
+                            <p>Analyzing your answer...</p>
+                        </div>
+                        <div class="ai-feedback-content" id="ai-feedback-content" style="display: none;">
+                            <div class="ai-section">
+                                <h4>💪 Strengths</h4>
+                                <ul id="ai-strengths"></ul>
+                            </div>
+                            <div class="ai-section">
+                                <h4>📈 Areas for Improvement</h4>
+                                <ul id="ai-improvements"></ul>
+                            </div>
+                            <div class="ai-section">
+                                <h4>📝 Detailed Feedback</h4>
+                                <p id="ai-detailed-feedback"></p>
+                            </div>
+                            <div class="ai-section">
+                                <h4>🧠 Framework Suggestions</h4>
+                                <ul id="ai-framework-suggestions"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Answer (shown after evaluation) -->
+                    <div id="model-answer-card" class="model-answer-card" style="display: none;">
+                        <h3>✅ Model Answer</h3>
+                        <div id="model-answer-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== INTERVIEW RESULTS ========== -->
+            <section id="view-interview-results" class="content-view">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h1>🎉 Session Complete!</h1>
+                        <p class="results-subtitle">Here's how you performed</p>
+                    </div>
+
+                    <div class="results-score-card" id="results-score-card">
+                        <div class="results-overall-score">
+                            <div class="score-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="score-ring-bg" cx="60" cy="60" r="54"></circle>
+                                    <circle class="score-ring-fill" cx="60" cy="60" r="54" id="results-score-circle"></circle>
+                                </svg>
+                                <div class="score-ring-text" id="results-overall-score">0</div>
+                            </div>
+                            <p>Overall Score</p>
+                        </div>
+                        <div class="results-breakdown">
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Structure</span>
+                                <div class="breakdown-bar"><div class="breakdown-fill" id="breakdown-structure"></div></div>
+                                <span class="breakdown-value" id="breakdown-structure-val">0</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Analysis</span>
+                                <div class="breakdown-bar"><div class="breakdown-fill" id="breakdown-analysis"></div></div>
+                                <span class="breakdown-value" id="breakdown-analysis-val">0</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Communication</span>
+                                <div class="breakdown-bar"><div class="breakdown-fill" id="breakdown-communication"></div></div>
+                                <span class="breakdown-value" id="breakdown-communication-val">0</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span class="breakdown-label">Creativity</span>
+                                <div class="breakdown-bar"><div class="breakdown-fill" id="breakdown-creativity"></div></div>
+                                <span class="breakdown-value" id="breakdown-creativity-val">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-questions-review" id="results-questions-review">
+                        <!-- Dynamically populated with per-question summaries -->
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-primary btn-lg" id="results-new-session-btn">🔄 Start New Session</button>
+                        <button class="btn btn-secondary btn-lg" id="results-go-dashboard-btn">📊 Back to Dashboard</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== SESSION HISTORY ========== -->
+            <section id="view-session-history" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>📈 History & Stats</h1>
+                        <p class="content-subtitle">Track your progress and identify areas for improvement</p>
+                    </div>
+                </div>
+                <div class="history-stats-grid" id="history-stats-grid">
+                    <!-- Overall stats cards -->
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="empty-state">No sessions recorded yet. Start your first mock interview!</p>
+                </div>
+            </section>
+
+            <!-- ========== ADMIN: MANAGE QUESTIONS ========== -->
+            <section id="view-admin-questions" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>⚙️ Manage Questions</h1>
+                        <p class="content-subtitle">Create, edit, and manage interview questions</p>
+                    </div>
+                    <button class="btn btn-primary" id="admin-add-question-btn">+ Add Question</button>
+                </div>
+                <div class="admin-table-container" id="admin-questions-table">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- ========== ADMIN: MANAGE FRAMEWORKS ========== -->
+            <section id="view-admin-frameworks" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>🔧 Manage Frameworks</h1>
+                        <p class="content-subtitle">Create and update framework entries</p>
+                    </div>
+                    <button class="btn btn-primary" id="admin-add-framework-btn">+ Add Framework</button>
+                </div>
+                <div class="admin-table-container" id="admin-frameworks-table">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- ========== ADMIN: MANAGE USERS ========== -->
+            <section id="view-admin-users" class="content-view">
+                <div class="content-header">
+                    <div>
+                        <h1>👥 Manage Users</h1>
+                        <p class="content-subtitle">View and manage user accounts</p>
+                    </div>
+                </div>
+                <div class="admin-table-container" id="admin-users-table">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- ========== ADMIN MODAL (Create/Edit) ========== -->
+            <div id="admin-modal" class="modal" style="display: none;">
+                <div class="modal-overlay"></div>
+                <div class="modal-content modal-xl">
+                    <button class="modal-close" id="admin-modal-close">&times;</button>
+                    <div id="admin-modal-body">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="/js/storage.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/timer.js"></script>
+    <script src="/js/scoring.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/study.js"></script>
+    <script src="/js/interview.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/canvas.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
