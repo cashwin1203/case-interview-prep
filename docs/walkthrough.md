@@ -38,17 +38,5 @@ Developed speech-to-text recording interfaces:
 - **Database Seeding**: Successfully parsed content files and loaded:
   - `17 case study frameworks`
   - `39 interview questions` (22 PM questions, 17 Consulting questions)
-  - `1 platform admin account` (`admin@caseprep.com` / `changeme123`)
+  - `1 platform admin account` (configured via env variables)
 - **Server Deployment**: Active and running on port 3000.
-
----
-
-## 💡 Quick Launch Guide
-
-To run or access the application locally:
-1. Ensure the server is running by verifying task output.
-2. Open your browser and navigate to `http://localhost:3000`.
-3. Use the following default admin credentials to explore the CMS dashboard:
-   - **Email**: `admin@caseprep.com`
-   - **Password**: `changeme123`
-4. Register fresh accounts to practice mock interviews in real-time.
