@@ -78,6 +78,32 @@
         });
       }
 
+      // Solution Tabs switching event listeners
+      document.addEventListener('click', function (e) {
+        var tabBtn = e.target.closest('.sol-tab');
+        if (!tabBtn) return;
+        e.preventDefault();
+
+        var card = tabBtn.closest('#model-answer-card');
+        if (!card) return;
+        var tabs = card.querySelectorAll('.sol-tab');
+        tabs.forEach(t => {
+          t.classList.remove('active');
+          t.style.borderColor = 'transparent';
+          t.style.color = 'var(--text-secondary)';
+        });
+
+        tabBtn.classList.add('active');
+        tabBtn.style.borderColor = 'var(--accent-primary)';
+        tabBtn.style.color = 'var(--text-primary)';
+
+        var targetId = tabBtn.dataset.target;
+        var contents = card.querySelectorAll('.sol-tab-content');
+        contents.forEach(c => {
+          c.style.display = c.id === targetId ? 'block' : 'none';
+        });
+      });
+
       // Results actions
       var newSessionBtn = document.getElementById('results-new-session-btn');
       var goDashboardBtn = document.getElementById('results-go-dashboard-btn');
@@ -299,8 +325,71 @@
       var content = document.getElementById('model-answer-content');
       var currentQuestion = this.questions[this.currentIndex];
 
-      if (card && content && currentQuestion) {
-        content.innerHTML = currentQuestion.ideal_answer;
+      if (card && currentQuestion) {
+        // Reset tabs to default (first tab active, others hidden)
+        var tabs = card.querySelectorAll('.sol-tab');
+        tabs.forEach(function (t, idx) {
+          if (idx === 0) {
+            t.classList.add('active');
+            t.style.borderColor = 'var(--accent-primary)';
+            t.style.color = 'var(--text-primary)';
+          } else {
+            t.classList.remove('active');
+            t.style.borderColor = 'transparent';
+            t.style.color = 'var(--text-secondary)';
+          }
+        });
+
+        var contents = card.querySelectorAll('.sol-tab-content');
+        contents.forEach(function (c, idx) {
+          c.style.display = idx === 0 ? 'block' : 'none';
+        });
+
+        // 1. Model Answer narrative
+        if (content) {
+          content.innerHTML = currentQuestion.ideal_answer.replace(/\n/g, '<br>');
+        }
+
+        // Helper to fill arrays into HTML list elements
+        var populateList = function (listId, arrayData, fallbackText) {
+          var listEl = document.getElementById(listId);
+          if (!listEl) return;
+          listEl.innerHTML = '';
+          
+          var data = arrayData;
+          if (typeof data === 'string') {
+            try {
+              data = JSON.parse(data);
+            } catch (e) {
+              data = null;
+            }
+          }
+
+          if (Array.isArray(data) && data.length > 0) {
+            data.forEach(function (item) {
+              var li = document.createElement('li');
+              li.style.marginBottom = 'var(--space-2)';
+              li.textContent = item;
+              listEl.appendChild(li);
+            });
+          } else {
+            var li = document.createElement('li');
+            li.style.fontStyle = 'italic';
+            li.style.color = 'var(--text-muted)';
+            li.textContent = fallbackText || 'No specific items recorded.';
+            listEl.appendChild(li);
+          }
+        };
+
+        // 2. Keywords and steps
+        populateList('model-keywords-content', currentQuestion.key_steps, 'No specific keywords or key steps listed.');
+
+        // 3. Pitfalls
+        populateList('model-pitfalls-content', currentQuestion.pitfalls, 'No specific pitfalls recorded.');
+
+        // 4. Criteria
+        populateList('model-criteria-content', currentQuestion.evaluation_criteria, 'No evaluation criteria checklists recorded.');
+
         card.style.display = '';
       }
     },

@@ -753,10 +753,30 @@
                         </div>
                     </div>
 
-                    <!-- Model Answer (shown after evaluation) -->
-                    <div id="model-answer-card" class="model-answer-card" style="display: none;">
-                        <h3>✅ Model Answer</h3>
-                        <div id="model-answer-content"></div>
+                    <!-- Model Answer & Solution Details -->
+                    <div id="model-answer-card" class="model-answer-card" style="display: none; margin-top: var(--space-6);">
+                        <div style="border-bottom: 1px solid var(--border); margin-bottom: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2); padding-bottom: 2px;">
+                            <button class="sol-tab active" data-target="sol-narrative" style="background:none; border:none; border-bottom:2px solid var(--accent-primary); padding: 8px 12px; color:var(--text-primary); font-weight:600; cursor:pointer; font-size:0.85rem; transition: all 0.2s;">Model Answer</button>
+                            <button class="sol-tab" data-target="sol-keywords" style="background:none; border:none; border-bottom:2px solid transparent; padding: 8px 12px; color:var(--text-secondary); font-weight:600; cursor:pointer; font-size:0.85rem; transition: all 0.2s;">Keywords & Steps</button>
+                            <button class="sol-tab" data-target="sol-pitfalls" style="background:none; border:none; border-bottom:2px solid transparent; padding: 8px 12px; color:var(--text-secondary); font-weight:600; cursor:pointer; font-size:0.85rem; transition: all 0.2s;">Areas to Avoid</button>
+                            <button class="sol-tab" data-target="sol-criteria" style="background:none; border:none; border-bottom:2px solid transparent; padding: 8px 12px; color:var(--text-secondary); font-weight:600; cursor:pointer; font-size:0.85rem; transition: all 0.2s;">Evaluation Criteria</button>
+                        </div>
+                        
+                        <div id="sol-narrative" class="sol-tab-content">
+                            <div id="model-answer-content" style="line-height: 1.6; font-size: 0.95rem;"></div>
+                        </div>
+                        
+                        <div id="sol-keywords" class="sol-tab-content" style="display:none;">
+                            <ul id="model-keywords-content" style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;"></ul>
+                        </div>
+                        
+                        <div id="sol-pitfalls" class="sol-tab-content" style="display:none;">
+                            <ul id="model-pitfalls-content" style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;"></ul>
+                        </div>
+                        
+                        <div id="sol-criteria" class="sol-tab-content" style="display:none;">
+                            <ul id="model-criteria-content" style="padding-left: 20px; color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;"></ul>
+                        </div>
                     </div>
                 </div>
             </section>
