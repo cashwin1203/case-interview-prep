@@ -507,26 +507,26 @@
         <!-- Tab Contents -->
         <div id="ans-model" class="tab-content active">
           <div class="question-answer-section">
-            <h4 style="margin-bottom: var(--space-3);">✅ Model Walkthrough Answer</h4>
+            <h4 style="margin-bottom: var(--space-3); font-weight: 600; color: var(--text-primary);">Model Walkthrough Answer</h4>
             <div class="ideal-answer-content">${q.ideal_answer}</div>
           </div>
           
           ${stepsHtml ? `
           <div class="question-answer-section" style="margin-top: var(--space-6);">
-            <h4 style="margin-bottom: var(--space-3);">💡 Key Steps to Solve</h4>
+            <h4 style="margin-bottom: var(--space-3); font-weight: 600; color: var(--text-primary);">Key Steps to Solve</h4>
             <div>${stepsHtml}</div>
           </div>` : ''}
 
           ${followUpsHtml ? `
           <div class="question-answer-section" style="margin-top: var(--space-6);">
-            <h4 style="margin-bottom: var(--space-3);">🗣️ Potential Follow-up Questions</h4>
+            <h4 style="margin-bottom: var(--space-3); font-weight: 600; color: var(--text-primary);">Potential Follow-up Questions</h4>
             <div>${followUpsHtml}</div>
           </div>` : ''}
         </div>
 
         <div id="ans-frameworks" class="tab-content">
           <div class="question-answer-section">
-            <h4 style="margin-bottom: var(--space-3);">🧠 Frameworks to Apply</h4>
+            <h4 style="margin-bottom: var(--space-3); font-weight: 600; color: var(--text-primary);">Frameworks to Apply</h4>
             <p class="text-secondary" style="margin-bottom: var(--space-3); font-size: 0.9rem;">
               You can map this problem structure using the following frameworks. Click a framework badge to open its reference documentation:
             </p>
@@ -536,7 +536,7 @@
 
         <div id="ans-pitfalls" class="tab-content">
           <div class="question-answer-section">
-            <h4 style="margin-bottom: var(--space-3); color: var(--error);">⚠️ Common Pitfalls to Avoid</h4>
+            <h4 style="margin-bottom: var(--space-3); color: var(--error); font-weight: 600;">Common Pitfalls to Avoid</h4>
             <p class="text-secondary" style="margin-bottom: var(--space-4); font-size: 0.9rem;">
               Watch out for these classic mistakes that candidates make when answering this question:
             </p>
@@ -546,7 +546,7 @@
 
         <div id="ans-evaluation" class="tab-content">
           <div class="question-answer-section">
-            <h4 style="margin-bottom: var(--space-3); color: var(--success);">📋 Evaluation Checklist</h4>
+            <h4 style="margin-bottom: var(--space-3); color: var(--success); font-weight: 600;">Evaluation Checklist</h4>
             <p class="text-secondary" style="margin-bottom: var(--space-4); font-size: 0.9rem;">
               Interviewers look for these specific factors when scoring your response:
             </p>
@@ -835,15 +835,23 @@
     // ==========================================
 
     getDomainIcon: function (domain) {
-      switch (domain.toLowerCase()) {
-        case 'strategy': return '♟️';
-        case 'product': return '📱';
-        case 'estimation': return '📐';
-        case 'profitability': return '💰';
-        case 'growth': return '📈';
-        case 'prioritization': return '⚖️';
-        case 'design': return '🎨';
-        default: return '🔗';
+      switch ((domain || '').toLowerCase()) {
+        case 'strategy': 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/><polygon points="12 6 12 12 15 15"/></svg>';
+        case 'product': 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>';
+        case 'estimation': 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M20 12v8H4v-8"/><path d="M6 12V8"/><path d="M10 12V6"/><path d="M14 12V8"/><path d="M18 12V6"/></svg>';
+        case 'profitability': 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+        case 'growth': 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>';
+        case 'prioritization': 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="20" y1="21" x2="20" y2="16"/></svg>';
+        case 'design': 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>';
+        default: 
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>';
       }
     },
 
