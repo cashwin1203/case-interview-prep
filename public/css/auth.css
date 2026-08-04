@@ -14,7 +14,7 @@
 
 /* ---------- Hero Side ---------- */
 .auth-hero {
-  background: radial-gradient(circle at 35% 35%, #26211e 0%, #171717 80%);
+  background: var(--bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,11 +27,12 @@
 .auth-hero::before {
   content: '';
   position: absolute;
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(217, 119, 6, 0.1) 0%, transparent 70%);
-  top: -120px;
-  right: -120px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(200, 127, 88, 0.08) 0%, transparent 65%);
+  top: -100px;
+  right: -150px;
+  pointer-events: none;
 }
 
 .auth-hero-content {
@@ -56,12 +57,12 @@
 
 .auth-hero-content h1 {
   font-family: var(--font-serif);
-  font-size: 2.5rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: 2.75rem;
+  font-weight: 400;
+  letter-spacing: -0.03em;
   color: var(--text-primary);
   margin-bottom: var(--space-3);
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 .auth-hero-content p {
