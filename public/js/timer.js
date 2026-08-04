@@ -31,10 +31,10 @@
       var pauseBtn = document.getElementById('timer-pause-btn');
       if (this.isPaused) {
         this.isPaused = false;
-        if (pauseBtn) pauseBtn.textContent = '⏸️ Pause';
+        if (pauseBtn) pauseBtn.textContent = 'Pause';
       } else {
         this.isPaused = true;
-        if (pauseBtn) pauseBtn.textContent = '▶️ Resume';
+        if (pauseBtn) pauseBtn.textContent = 'Resume';
       }
     },
 
@@ -111,7 +111,7 @@
       this.isPaused = false;
       
       var pauseBtn = document.getElementById('timer-pause-btn');
-      if (pauseBtn) pauseBtn.textContent = '⏸️ Pause';
+      if (pauseBtn) pauseBtn.textContent = 'Pause';
 
       var timerText = document.getElementById('timer-text');
       var timerCircle = document.getElementById('timer-circle');

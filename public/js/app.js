@@ -228,7 +228,7 @@
         listHtml += `
           <div class="session-entry">
             <div class="session-entry-info">
-              <span>🎤</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; color:var(--text-muted);"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
               <div>
                 <strong style="display:block; font-size:0.875rem;">${label}</strong>
                 <span class="text-xs text-muted">${dateFormatted} • ${s.difficulty.toUpperCase()}</span>
@@ -254,21 +254,27 @@
           
           grid.innerHTML = `
             <div class="stat-card stat-card-primary">
-              <div class="stat-icon">🎤</div>
+              <div class="stat-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-value">${stats.totalSessions}</span>
                 <span class="stat-label">Total Sessions</span>
               </div>
             </div>
             <div class="stat-card stat-card-success">
-              <div class="stat-icon">📊</div>
+              <div class="stat-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-value">${stats.totalSessions > 0 ? stats.avgOverall : '—'}</span>
                 <span class="stat-label">Average Score</span>
               </div>
             </div>
             <div class="stat-card stat-card-warning">
-              <div class="stat-icon">🔥</div>
+              <div class="stat-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
+              </div>
               <div class="stat-info">
                 <span class="stat-value">${stats.streak} Days</span>
                 <span class="stat-label">Daily Streak</span>
@@ -326,7 +332,7 @@
       }
 
       var firstName = this.currentUser.name.split(' ')[0];
-      greetingEl.innerHTML = greeting + ', ' + firstName + ' 👋';
+      greetingEl.textContent = greeting + ', ' + firstName;
     },
 
     setupGlobalListeners: function () {
@@ -386,12 +392,12 @@
       var toast = document.createElement('div');
       toast.className = 'toast toast-' + (type || 'success');
       
-      var emoji = '✅';
-      if (type === 'error') emoji = '❌';
-      else if (type === 'warning') emoji = '⚠️';
-      else if (type === 'info') emoji = 'ℹ️';
+      var iconSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+      if (type === 'error') iconSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      else if (type === 'warning') iconSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
+      else if (type === 'info') iconSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>';
 
-      toast.innerHTML = `<span>${emoji}</span> <span>${message}</span>`;
+      toast.innerHTML = `<span class="toast-icon">${iconSvg}</span> <span>${message}</span>`;
       container.appendChild(toast);
 
       // Fade out and remove

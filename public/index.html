@@ -351,7 +351,7 @@
             <section id="view-study-frameworks" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>🧠 Frameworks Library</h1>
+                        <h1>Frameworks Library</h1>
                         <p class="content-subtitle">Master the essential frameworks for PM & consulting interviews</p>
                     </div>
                     <div class="content-filters">
@@ -394,7 +394,7 @@
             <section id="view-study-questions" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>📝 Question Bank</h1>
+                        <h1>Question Bank</h1>
                         <p class="content-subtitle">Browse and study curated interview questions with model answers</p>
                     </div>
                     <div class="content-filters">
@@ -457,7 +457,7 @@
             <section id="view-study-tips" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>💡 Tips & Methods</h1>
+                        <h1>Tips &amp; Methods</h1>
                         <p class="content-subtitle">Proven strategies and methodologies for acing your interviews</p>
                     </div>
                 </div>
@@ -470,7 +470,7 @@
             <section id="view-learning-roadmap" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>🗺️ Prep Roadmap</h1>
+                        <h1>Prep Roadmap</h1>
                         <p class="content-subtitle">A step-by-step ordered learning curriculum for PM and Consulting</p>
                     </div>
                 </div>
@@ -483,13 +483,16 @@
             <section id="view-case-canvas" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>🎨 Case Canvas</h1>
+                        <h1>Case Canvas</h1>
                         <p class="content-subtitle">Visually map MECE structures, issue trees, and business drivers</p>
                     </div>
                     <div style="display:flex; gap:var(--space-2); align-items:center;">
-                        <button class="btn btn-secondary btn-sm" id="canvas-add-node-btn">➕ Add Node</button>
-                        <button class="btn btn-secondary btn-sm" id="canvas-clear-btn" style="color:var(--error);">🗑️ Clear</button>
-                        <button class="btn btn-primary btn-sm" id="canvas-export-btn">💾 Export PNG</button>
+                        <button class="btn btn-secondary btn-sm" id="canvas-add-node-btn">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            Add Node
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="canvas-clear-btn" style="color:var(--error);">Clear</button>
+                        <button class="btn btn-primary btn-sm" id="canvas-export-btn">Export PNG</button>
                     </div>
                 </div>
 
@@ -516,7 +519,7 @@
                     </div>
                 </div>
                 <div style="margin-top:var(--space-3); font-size:0.8rem; color:var(--text-muted); display:flex; justify-content:space-between;">
-                    <span>💡 Tip: Click and drag nodes to structure. Click "Link" on node A then click "Link" on node B to connect them.</span>
+                    <span>Tip: Click and drag nodes to structure. Click "Link" on node A then click "Link" on node B to connect them.</span>
                     <span>Scroll to pan the board</span>
                 </div>
             </section>
@@ -525,7 +528,7 @@
             <section id="view-interview-setup" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>🎤 Mock Interview</h1>
+                        <h1>Mock Interview</h1>
                         <p class="content-subtitle">Configure and start a timed practice session</p>
                     </div>
                 </div>
@@ -534,19 +537,25 @@
                         <h3>Interview Type</h3>
                         <div class="setup-options" id="interview-type-options">
                             <button class="setup-option active" data-value="mixed">
-                                <span class="setup-option-icon">🔀</span>
+                                <span class="setup-option-icon">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+                                </span>
                                 <span class="setup-option-label">Mixed</span>
                                 <span class="setup-option-desc">PM + Consulting</span>
                             </button>
                             <button class="setup-option" data-value="pm">
-                                <span class="setup-option-icon">📱</span>
+                                <span class="setup-option-icon">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+                                </span>
                                 <span class="setup-option-label">PM Interview</span>
                                 <span class="setup-option-desc">Product Management</span>
                             </button>
                             <button class="setup-option" data-value="consulting">
-                                <span class="setup-option-icon">💼</span>
+                                <span class="setup-option-icon">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                                </span>
                                 <span class="setup-option-label">Consulting Case</span>
-                                <span class="setup-option-desc">Strategy & Operations</span>
+                                <span class="setup-option-desc">Strategy &amp; Operations</span>
                             </button>
                         </div>
                     </div>
@@ -555,19 +564,27 @@
                         <h3>Difficulty</h3>
                         <div class="setup-options" id="interview-difficulty-options">
                             <button class="setup-option" data-value="easy">
-                                <span class="setup-option-icon">🟢</span>
+                                <span class="setup-option-icon">
+                                    <span class="difficulty-dot difficulty-easy"></span>
+                                </span>
                                 <span class="setup-option-label">Easy</span>
                             </button>
                             <button class="setup-option active" data-value="medium">
-                                <span class="setup-option-icon">🟡</span>
+                                <span class="setup-option-icon">
+                                    <span class="difficulty-dot difficulty-medium"></span>
+                                </span>
                                 <span class="setup-option-label">Medium</span>
                             </button>
                             <button class="setup-option" data-value="hard">
-                                <span class="setup-option-icon">🔴</span>
+                                <span class="setup-option-icon">
+                                    <span class="difficulty-dot difficulty-hard"></span>
+                                </span>
                                 <span class="setup-option-label">Hard</span>
                             </button>
                             <button class="setup-option" data-value="all">
-                                <span class="setup-option-icon">🎯</span>
+                                <span class="setup-option-icon">
+                                    <svg width="12" height="12" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="9"/><circle cx="16" cy="16" r="4"/></svg>
+                                </span>
                                 <span class="setup-option-label">All Levels</span>
                             </button>
                         </div>
@@ -626,7 +643,8 @@
                     </div>
 
                     <button class="btn btn-primary btn-lg btn-full" id="start-interview-btn">
-                        🚀 Start Mock Interview
+                        Start Mock Interview
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                     </button>
                 </div>
             </section>
@@ -652,8 +670,14 @@
                             <div class="timer-text" id="timer-text">5:00</div>
                         </div>
                         <div class="timer-controls">
-                            <button class="btn btn-ghost btn-sm" id="timer-pause-btn">⏸️ Pause</button>
-                            <button class="btn btn-ghost btn-sm" id="timer-skip-btn">⏭️ Skip</button>
+                            <button class="btn btn-ghost btn-sm" id="timer-pause-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                                Pause
+                            </button>
+                            <button class="btn btn-ghost btn-sm" id="timer-skip-btn">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                                Skip
+                            </button>
                         </div>
                     </div>
 
@@ -674,7 +698,9 @@
                         <textarea id="user-answer-text" class="answer-textarea" placeholder="Type your answer here... Structure your response using a framework, state your assumptions, and be specific with your reasoning."></textarea>
                         <div class="answer-actions" style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:var(--space-4);">
                             <div id="voice-input-controls" style="display:none; align-items:center; gap:var(--space-3);">
-                                <button class="btn btn-secondary" id="voice-record-btn" style="border-radius:50%; width:44px; height:44px; padding:0; display:flex; align-items:center; justify-content:center;" title="Start/Stop recording">🎤</button>
+                                <button class="btn btn-secondary" id="voice-record-btn" style="border-radius:50%; width:44px; height:44px; padding:0; display:flex; align-items:center; justify-content:center;" title="Start/Stop recording">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                </button>
                                 <span id="voice-status-text" class="text-secondary" style="font-size:0.85rem;">Voice mode ready. Click mic to speak.</span>
                                 <div id="voice-pulse-ring" style="display:none; width:12px; height:12px; border-radius:50%; background:var(--error); animation: pulse-red 1.2s infinite;"></div>
                             </div>
@@ -687,7 +713,7 @@
             <!-- ========== INTERVIEW EVALUATION ========== -->
             <section id="view-interview-eval" class="content-view">
                 <div class="eval-container">
-                    <h2>📝 Evaluate Your Answer</h2>
+                    <h2>Evaluate Your Answer</h2>
                     <p class="eval-subtitle">Rate your performance honestly — this helps track your improvement over time.</p>
 
                     <div class="eval-scores">
@@ -738,7 +764,8 @@
                     <!-- Speech Analytics Panel (shown only when speech mode was active) -->
                     <div id="speech-analytics-card" class="card" style="display: none; margin-bottom: var(--space-6); background: rgba(251, 191, 36, 0.05); border: 1px solid rgba(251, 191, 36, 0.2);">
                         <h4 style="color: var(--warning); margin-bottom: var(--space-2); display: flex; align-items: center; gap: 8px;">
-                            <span>🎙️</span> Speech & Filler Word Analytics
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                            Speech & Filler Word Analytics
                         </h4>
                         <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: var(--space-3);" id="speech-analytics-summary">
                             You spoke X words. We detected Y filler words (Z% of your speech).
@@ -750,7 +777,8 @@
 
                     <div class="eval-actions">
                         <button class="btn btn-secondary" id="request-ai-feedback-btn">
-                            🤖 Get AI Feedback
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            Get AI Feedback
                         </button>
                         <button class="btn btn-primary" id="submit-eval-btn">
                             Submit & Continue →
@@ -760,7 +788,7 @@
                     <!-- AI Feedback Card (hidden until requested) -->
                     <div id="ai-feedback-card" class="ai-feedback-card" style="display: none;">
                         <div class="ai-feedback-header">
-                            <span>🤖 AI Interview Coach Feedback</span>
+                            <span>AI Interview Coach Feedback</span>
                             <div class="ai-score-badge" id="ai-overall-score">—</div>
                         </div>
                         <div class="ai-feedback-loading" id="ai-feedback-loading" style="display: none;">
@@ -769,19 +797,19 @@
                         </div>
                         <div class="ai-feedback-content" id="ai-feedback-content" style="display: none;">
                             <div class="ai-section">
-                                <h4>💪 Strengths</h4>
+                                <h4>Strengths</h4>
                                 <ul id="ai-strengths"></ul>
                             </div>
                             <div class="ai-section">
-                                <h4>📈 Areas for Improvement</h4>
+                                <h4>Areas for Improvement</h4>
                                 <ul id="ai-improvements"></ul>
                             </div>
                             <div class="ai-section">
-                                <h4>📝 Detailed Feedback</h4>
+                                <h4>Detailed Feedback</h4>
                                 <p id="ai-detailed-feedback"></p>
                             </div>
                             <div class="ai-section">
-                                <h4>🧠 Framework Suggestions</h4>
+                                <h4>Framework Suggestions</h4>
                                 <ul id="ai-framework-suggestions"></ul>
                             </div>
                         </div>
@@ -819,7 +847,7 @@
             <section id="view-interview-results" class="content-view">
                 <div class="results-container">
                     <div class="results-header">
-                        <h1>🎉 Session Complete!</h1>
+                        <h1>Session Complete</h1>
                         <p class="results-subtitle">Here's how you performed</p>
                     </div>
 
@@ -863,8 +891,14 @@
                     </div>
 
                     <div class="results-actions">
-                        <button class="btn btn-primary btn-lg" id="results-new-session-btn">🔄 Start New Session</button>
-                        <button class="btn btn-secondary btn-lg" id="results-go-dashboard-btn">📊 Back to Dashboard</button>
+                        <button class="btn btn-primary btn-lg" id="results-new-session-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.85"/></svg>
+                            New Session
+                        </button>
+                        <button class="btn btn-secondary btn-lg" id="results-go-dashboard-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                            Dashboard
+                        </button>
                     </div>
                 </div>
             </section>
@@ -873,7 +907,7 @@
             <section id="view-session-history" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>📈 History & Stats</h1>
+                        <h1>History & Stats</h1>
                         <p class="content-subtitle">Track your progress and identify areas for improvement</p>
                     </div>
                 </div>
@@ -889,7 +923,7 @@
             <section id="view-admin-questions" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>⚙️ Manage Questions</h1>
+                        <h1>Manage Questions</h1>
                         <p class="content-subtitle">Create, edit, and manage interview questions</p>
                     </div>
                     <button class="btn btn-primary" id="admin-add-question-btn">+ Add Question</button>
@@ -903,7 +937,7 @@
             <section id="view-admin-frameworks" class="content-view">
                 <div class="content-header">
                     <div>
-                        <h1>🔧 Manage Frameworks</h1>
+                        <h1>Manage Frameworks</h1>
                         <p class="content-subtitle">Create and update framework entries</p>
                     </div>
                     <button class="btn btn-primary" id="admin-add-framework-btn">+ Add Framework</button>

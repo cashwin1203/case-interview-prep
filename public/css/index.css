@@ -364,3 +364,41 @@ h6 { font-size: 0.875rem; font-weight: 600; line-height: 1.5; text-transform: up
   }
   .toast { min-width: auto; }
 }
+
+/* ---------- Difficulty Dots (emoji-free setup options) ---------- */
+.difficulty-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.difficulty-easy  { background: var(--success); box-shadow: 0 0 6px rgba(74, 222, 128, 0.4); }
+.difficulty-medium { background: var(--warning); box-shadow: 0 0 6px rgba(251, 191, 36, 0.4); }
+.difficulty-hard  { background: var(--error); box-shadow: 0 0 6px rgba(248, 113, 113, 0.4); }
+
+/* ---------- Framework Detail Icon ---------- */
+.framework-detail-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(200, 127, 88, 0.12);
+  border: 1px solid rgba(200, 127, 88, 0.25);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- Button icon alignment ---------- */
+.btn svg {
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+

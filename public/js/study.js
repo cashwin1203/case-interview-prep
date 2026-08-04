@@ -157,8 +157,8 @@
           <h3 class="framework-card-title">${fw.name}</h3>
           <p class="framework-card-desc">${fw.description}</p>
           <div class="framework-card-meta">
-            <span>📋 ${stepCount} Steps</span>
-            <span>sort: ${fw.sort_order}</span>
+            <span>${stepCount} Steps</span>
+            <span class="badge badge-type" style="font-size:0.65rem;">sort: ${fw.sort_order}</span>
           </div>
         `;
 
@@ -216,7 +216,7 @@
       if (fw.key_points && fw.key_points.length > 0) {
         keyPointsHtml = `
           <div class="framework-section">
-            <h4>💡 Key Points</h4>
+            <h4>Key Points</h4>
             <ul style="list-style-type: disc; padding-left: 20px; color: var(--text-secondary); font-size: 0.9rem;">
               ${fw.key_points.map(kp => `<li style="margin-bottom: var(--space-2);">${kp}</li>`).join('')}
             </ul>
@@ -245,7 +245,6 @@
         proTipsHtml = fw.pro_tips.map(function (tip) {
           return `
             <div class="framework-tip">
-              <span>💡</span>
               <div>${tip}</div>
             </div>
           `;
@@ -257,7 +256,7 @@
       if (fw.diagram_type && fw.diagram_data) {
         diagramHtml = `
           <div class="framework-section">
-            <h4>📊 Framework Layout (${fw.diagram_type})</h4>
+            <h4>Framework Layout (${fw.diagram_type})</h4>
             <div style="background: rgba(0,0,0,0.2); border: var(--glass-border); border-radius: var(--radius-md); padding: var(--space-4); text-align: center; color: var(--text-muted); font-size: 0.85rem; font-family: monospace;">
               ${JSON.stringify(fw.diagram_data, null, 2)}
             </div>
@@ -267,26 +266,26 @@
 
       body.innerHTML = `
         <div class="framework-detail-header">
-          <span style="font-size: 3rem; display: block; margin-bottom: var(--space-2);">${icon}</span>
+          <div class="framework-detail-icon">${icon}</div>
           <h2>${fw.name}</h2>
           <span class="badge badge-category" style="margin-bottom: var(--space-3);">${fw.domain}</span>
           <p>${fw.description}</p>
         </div>
 
         <div class="framework-section">
-          <h4>🎯 When to Use</h4>
+          <h4>When to Use</h4>
           <p class="text-secondary" style="font-size: 0.95rem; line-height: 1.7;">${fw.when_to_use || 'Universal applicability.'}</p>
         </div>
 
         <div class="framework-section">
-          <h4>📋 Structured Steps</h4>
+          <h4>Structured Steps</h4>
           <div class="framework-steps">${stepsHtml}</div>
         </div>
 
         ${keyPointsHtml}
 
         <div class="framework-section">
-          <h4>📖 Case Application Example</h4>
+          <h4>Case Application Example</h4>
           <div>${examplesHtml}</div>
         </div>
 
@@ -294,7 +293,7 @@
 
         ${proTipsHtml ? `
         <div class="framework-section">
-          <h4>💡 Pro Tips</h4>
+          <h4>Pro Tips</h4>
           <div>${proTipsHtml}</div>
         </div>` : ''}
       `;
@@ -433,7 +432,7 @@
       if (q.key_steps && q.key_steps.length > 0) {
         stepsHtml = q.key_steps.map(step => `
           <div class="key-step">
-            <span>🔹</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
             <div>${step}</div>
           </div>
         `).join('');
@@ -444,7 +443,7 @@
       if (q.pitfalls && q.pitfalls.length > 0) {
         pitfallsHtml = q.pitfalls.map(p => `
           <div class="pitfall-item">
-            <span>⚠️</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--warning)" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div>${p}</div>
           </div>
         `).join('');
@@ -455,7 +454,7 @@
       if (q.evaluation_criteria && q.evaluation_criteria.length > 0) {
         criteriaHtml = q.evaluation_criteria.map(c => `
           <div class="criteria-item">
-            <span>✓</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             <div>${c}</div>
           </div>
         `).join('');
@@ -600,7 +599,7 @@
       // Section 1: Methodologies
       var methodsSection = document.createElement('div');
       methodsSection.className = 'tips-section';
-      methodsSection.innerHTML = '<h2>🧠 Structured Methodologies</h2>';
+      methodsSection.innerHTML = '<h2>Structured Methodologies</h2>';
       
       var methodsList = document.createElement('div');
       methodsList.className = 'methods-list';
@@ -636,7 +635,7 @@
       // Section 2: General Tips
       var tipsSection = document.createElement('div');
       tipsSection.className = 'tips-section';
-      tipsSection.innerHTML = '<h2 style="margin-top: var(--space-8);">💡 Interview Strategy & Best Practices</h2>';
+      tipsSection.innerHTML = '<h2 style="margin-top: var(--space-8);">Interview Strategy &amp; Best Practices</h2>';
       
       var tipsGrid = document.createElement('div');
       tipsGrid.className = 'tips-grid';
@@ -646,7 +645,9 @@
           var card = document.createElement('div');
           card.className = 'tip-card';
           card.innerHTML = `
-            <div class="tip-card-icon">${t.icon || '🎯'}</div>
+            <div class="tip-card-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
             <h4>${t.title}</h4>
             <p>${t.content}</p>
           `;
@@ -659,7 +660,7 @@
       // Section 3: Common Mistakes
       var mistakesSection = document.createElement('div');
       mistakesSection.className = 'tips-section';
-      mistakesSection.innerHTML = '<h2 style="margin-top: var(--space-8); color: var(--error);">❌ Common Pitfalls & How to Avoid</h2>';
+      mistakesSection.innerHTML = '<h2 style="margin-top: var(--space-8); color: var(--error);">Common Pitfalls &amp; How to Avoid</h2>';
       
       var accordion = document.createElement('div');
       accordion.className = 'accordion';
@@ -676,7 +677,7 @@
             </button>
             <div class="accordion-body">
               <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: var(--space-2);">${m.description}</p>
-              <p style="font-size: 0.85rem; color: var(--success); font-weight: 500;">💡 How to fix: ${m.how_to_fix}</p>
+              <p style="font-size: 0.85rem; color: var(--success); font-weight: 500;">Fix: ${m.how_to_fix}</p>
             </div>
           `;
           
@@ -818,7 +819,7 @@
             </div>
             <p class="text-secondary" style="font-size:0.875rem; margin-top:var(--space-2);">${item.target}</p>
             <div style="margin-top:var(--space-4); padding:var(--space-3); background:rgba(255, 255, 255, 0.02); border-radius:var(--radius-sm); border:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-2);">
-              <span style="font-size:0.8rem; color:var(--text-muted);">📖 Material: <strong style="color:var(--text-secondary);">${item.material}</strong></span>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Material: <strong style="color:var(--text-secondary);">${item.material}</strong></span>
               <a href="${item.url}" target="_blank" class="btn btn-primary btn-sm" style="font-size:0.75rem; padding:4px 10px;">Go to Material ↗</a>
             </div>
           `;
