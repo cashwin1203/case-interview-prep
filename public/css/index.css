@@ -213,7 +213,7 @@ h6 { font-size: 0.875rem; font-weight: 600; line-height: 1.5; text-transform: up
 ::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
 
 /* ---------- Selection ---------- */
-::selection { background: rgba(99, 102, 241, 0.3); color: var(--text-primary); }
+::selection { background: rgba(200, 127, 88, 0.25); color: var(--brand-ivory); }
 
 /* ---------- Layout ---------- */
 .view { width: 100%; min-height: 100vh; }

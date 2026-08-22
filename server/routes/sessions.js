@@ -4,12 +4,18 @@ const { requireAuth } = require('../middleware/auth');
 
 const router = express.Router();
 
+function integerInRange(value, min, max) {
+  const number = Number(value);
+  return Number.isInteger(number) && number >= min && number <= max ? number : null;
+}
+
 // POST /api/sessions - Start a new session
 router.post('/', requireAuth, (req, res) => {
   try {
     const { type, difficulty, total_questions } = req.body;
     
-    if (!type || !total_questions) {
+    const totalQuestions = integerInRange(total_questions, 1, 100);
+    if (!type || !totalQuestions) {
       return res.status(400).json({
         success: false,
         error: 'Session type and total questions count are required'
@@ -19,7 +25,7 @@ router.post('/', requireAuth, (req, res) => {
     const result = db.prepare(`
       INSERT INTO sessions (user_id, type, difficulty, total_questions, avg_score)
       VALUES (?, ?, ?, ?, NULL)
-    `).run(req.user.id, type, difficulty || 'medium', parseInt(total_questions));
+    `).run(req.user.id, type, difficulty || 'medium', totalQuestions);
 
     res.status(201).json({
       success: true,
@@ -66,6 +72,16 @@ router.post('/:id/responses', requireAuth, (req, res) => {
       });
     }
 
+    const scores = [structure_score, analysis_score, communication_score, creativity_score]
+      .map(score => integerInRange(score ?? 0, 0, 5));
+    const timeSpent = integerInRange(time_spent ?? 0, 0, 86400);
+    if (scores.includes(null) || timeSpent === null) {
+      return res.status(400).json({
+        success: false,
+        error: 'Scores must be integers from 0 to 5 and time spent must be between 0 and 86400 seconds'
+      });
+    }
+
     // Insert response
     const result = db.prepare(`
       INSERT INTO responses (
@@ -77,12 +93,9 @@ router.post('/:id/responses', requireAuth, (req, res) => {
       sessionId,
       question_id,
       user_answer || '',
-      parseInt(structure_score || 0),
-      parseInt(analysis_score || 0),
-      parseInt(communication_score || 0),
-      parseInt(creativity_score || 0),
+      ...scores,
       ai_feedback ? JSON.stringify(ai_feedback) : null,
-      parseInt(time_spent || 0)
+      timeSpent
     );
 
     res.status(201).json({
@@ -230,11 +243,13 @@ router.get('/stats', requireAuth, (req, res) => {
 
     // Recent trend (last 10 sessions)
     const trend = db.prepare(`
-      SELECT id, completed_at, avg_score, type 
-      FROM sessions 
-      WHERE user_id = ? AND avg_score IS NOT NULL 
-      ORDER BY completed_at ASC 
-      LIMIT 10
+      SELECT * FROM (
+        SELECT id, completed_at, avg_score, type
+        FROM sessions
+        WHERE user_id = ? AND avg_score IS NOT NULL
+        ORDER BY completed_at DESC
+        LIMIT 10
+      ) ORDER BY completed_at ASC
     `).all(userId);
 
     // Day streak calculation

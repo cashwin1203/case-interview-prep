@@ -1,9 +1,10 @@
 {
   "name": "case-interview-prep",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "PM & Consultant Case Interview Prep Platform",
   "main": "server.js",
   "scripts": {
+    "check": "node --check server.js && node --check server/routes/sessions.js && node --check server/routes/auth.js",
     "dev": "node server.js",
     "seed": "node server/seed.js",
     "start": "node server.js"

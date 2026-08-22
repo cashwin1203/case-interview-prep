@@ -242,9 +242,9 @@
 }
 
 .stat-card-primary { border-left: 2px solid var(--accent-primary); }
-.stat-card-success { border-left: 2px solid var(--success); }
-.stat-card-warning { border-left: 2px solid var(--warning); }
-.stat-card-info { border-left: 2px solid var(--info); }
+.stat-card-success { border-left: 2px solid rgba(200, 127, 88, 0.4); }
+.stat-card-warning { border-left: 2px solid rgba(244, 241, 237, 0.2); }
+.stat-card-info { border-left: 2px solid rgba(244, 241, 237, 0.2); }
 
 .stat-icon {
   width: 36px;
@@ -358,66 +358,76 @@
 /* ---------- Frameworks Grid ---------- */
 .frameworks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: var(--space-6);
 }
 
 .framework-card {
-  background: rgba(17, 22, 56, 0.45);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: var(--space-6);
+  padding: var(--space-7, 28px) var(--space-6);
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
   position: relative;
   overflow: hidden;
   animation: staggerFadeIn 0.4s ease both;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.15);
-}
-.framework-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--accent-gradient);
-  opacity: 0;
-  transition: opacity var(--transition-base);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
 }
 .framework-card:hover {
-  transform: translateY(-6px) scale3d(1.02, 1.02, 1);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(99, 102, 241, 0.2);
-  border-color: rgba(99, 102, 241, 0.45);
+  transform: translateY(-3px);
+  border-color: var(--border-accent);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(200, 127, 88, 0.12);
 }
-.framework-card:hover::before { opacity: 1; }
 
 .framework-card-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: var(--space-3);
+  gap: var(--space-3);
 }
-.framework-card-icon { font-size: 2rem; }
-.framework-card-title { font-size: 1.1rem; font-weight: 700; margin-bottom: var(--space-2); }
+.framework-card-icon {
+  width: 36px;
+  height: 36px;
+  background: rgba(200, 127, 88, 0.08);
+  border: 1px solid rgba(200, 127, 88, 0.15);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+.framework-card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
 .framework-card-desc {
   color: var(--text-secondary);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  margin-bottom: var(--space-4);
+  font-size: 0.84rem;
+  line-height: 1.65;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  flex: 1;
 }
 .framework-card-meta {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  font-size: 0.75rem;
+  gap: var(--space-3);
+  font-size: 0.72rem;
   color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
 }
 
 /* Framework Modal */
@@ -504,21 +514,18 @@
 }
 
 .question-card {
-  background: rgba(17, 22, 56, 0.45);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: var(--space-5) var(--space-6);
+  padding: var(--space-6) var(--space-6);
   cursor: pointer;
-  transition: all var(--transition-base);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
   animation: staggerFadeIn 0.4s ease both;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 .question-card:hover {
-  transform: translateY(-4px) scale3d(1.01, 1.01, 1);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+  border-color: var(--border-accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .question-card-header {

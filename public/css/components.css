@@ -101,9 +101,9 @@
 }
 
 .badge-type {
-  background: rgba(59, 130, 246, 0.12);
-  color: var(--info);
-  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: rgba(244, 241, 237, 0.06);
+  color: var(--text-secondary);
+  border: 1px solid rgba(244, 241, 237, 0.12);
 }
 
 .badge-difficulty {
